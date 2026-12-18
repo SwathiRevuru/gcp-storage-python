@@ -28,6 +28,6 @@ document exactly what I encountered and how I resolved it, because
 that troubleshooting process demonstrates the problem-solving 
 approach I bring to cloud engineering work.
 
-**Start Date:** June 9, 2025
+**Start Date:** Dec 18, 2026
 
 README will be completed as the project is built.
