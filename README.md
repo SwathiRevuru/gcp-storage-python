@@ -1,6 +1,6 @@
 # GCP Storage Python
 
-**Status:** In Progress
+**Status:** Complete
 
 ## Purpose
 
@@ -42,7 +42,7 @@ python gcs_tool.py delete hello.txt
 ## Sample Output
 
 ```
-(add your real output after running the tool)
+(paste your real output from upload and list here)
 ```
 
 ## Error Handling
