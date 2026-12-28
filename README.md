@@ -42,8 +42,21 @@ python gcs_tool.py delete hello.txt
 ## Sample Output
 
 ```
-(paste your real output from upload and list here)
+$ python gcs_tool.py create-bucket
+Created bucket gs://your-project-id-gcs-demo in US-CENTRAL1
+
+$ python gcs_tool.py upload sample-files/hello.txt
+Uploaded sample-files/hello.txt to gs://your-project-id-gcs-demo/hello.txt
+
+$ python gcs_tool.py list
+Files in gs://your-project-id-gcs-demo:
+Name                            Size (bytes)  Updated
+------------------------------------------------------------------
+hello.txt                                 33  2026-12-27 23:46
+
+Total: 1 file(s)
 ```
+
 
 ## Error Handling
 
@@ -62,7 +75,12 @@ No credentials are stored in the code. The tool uses Application Default Credent
 
 ## What I Learned
 
-- (add one or two real lessons from building this)
+- **Selecting the right Google Cloud project:** Cloud Shell had no project set, and my account had several projects named "My First Project". I learned to list them with `gcloud projects list`, check which had billing enabled, and set it with `gcloud config set project`.
+- **Billing and buckets:** a Cloud Storage bucket needs a project with billing enabled, so checking billing first saved time.
+- **Authentication without keys:** the tool uses Application Default Credentials, which Cloud Shell provides automatically, so no credentials are stored in the code or the repo.
+- **The Cloud Storage client library:** I learned how buckets and blobs (objects) work, and how to create a bucket, upload, list, download, and delete files with `google-cloud-storage`.
+- **Environment variables in the shell:** the bucket name comes from `GCS_BUCKET_NAME`. When I ran a cleanup command before setting the variable, the command was missing a bucket name, which taught me to run `echo $GCS_BUCKET_NAME` before destructive commands.
+- **Command-line design and error handling:** I built subcommands with `argparse` and handled cloud errors (not found, name conflict, permission denied, not authenticated) with one-line messages instead of tracebacks.
 
 ## Future Improvements
 
